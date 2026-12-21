@@ -1,0 +1,71 @@
+<UserControl x:Class="ZeLynk.App.Pages.NetworkPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:z="clr-namespace:ZeLynk.App">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="32,4,32,28">
+    <StackPanel>
+      <DockPanel Margin="0,0,0,22">
+        <Button x:Name="RunBtn" DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="OnRun">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBlock x:Name="RunText" Text="{z:T net.run}" Foreground="White"/>
+          </StackPanel>
+        </Button>
+        <TextBlock Text="{z:T nav.network}" Style="{StaticResource H1}"/>
+      </DockPanel>
+
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="1.4*"/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Style="{StaticResource Card}" VerticalAlignment="Top">
+          <StackPanel>
+            <TextBlock Text="{z:T net.checks}" Style="{StaticResource H2}" Margin="0,0,0,12"/>
+            <TextBlock x:Name="NoReport" Text="{z:T net.notRun}" Style="{StaticResource Dim}"/>
+            <ItemsControl x:Name="Checks">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Grid Margin="0,7">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="30"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Icon}" Foreground="{Binding Color}" Style="{StaticResource Icon}" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                    <StackPanel Grid.Column="1">
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap"/>
+                      <TextBlock Text="{Binding Text}" Style="{StaticResource Dim}" TextWrapping="Wrap" TextTrimming="None" Margin="0,2,0,0"/>
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button x:Name="FirewallBtn" Content="{z:T net.firewallCreate}" Click="OnFirewall" HorizontalAlignment="Left" Margin="30,10,0,0" Visibility="Collapsed"/>
+          </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Column="2">
+          <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+            <StackPanel>
+              <TextBlock Text="{z:T net.addresses}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+              <ItemsControl x:Name="Endpoints">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <DockPanel Margin="0,4">
+                      <TextBlock DockPanel.Dock="Right" Text="{Binding Kind}" Style="{StaticResource Dim}" FontSize="11.5"/>
+                      <TextBlock Text="{Binding Address}" FontFamily="Cascadia Mono, Consolas" FontSize="12.5"/>
+                    </DockPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Card}">
+            <StackPanel>
+              <TextBlock Text="{z:T net.remote}" Style="{StaticResource H2}" Margin="0,0,0,12"/>
+              <CheckBox x:Name="Upnp" Style="{StaticResource Switch}" Content="{z:T net.upnp}" Click="OnUpnp"/>
+              <CheckBox x:Name="AskIp" Style="{StaticResource Switch}" Content="{z:T net.askIp}" Margin="0,12,0,0"/>
+              <TextBlock Text="{z:T net.publicHost}" Style="{StaticResource Label}" Margin="0,16,0,6"/>
+              <TextBox x:Name="PublicHost" LostFocus="OnPublicHost"/>
+              <TextBlock x:Name="Advice" Style="{StaticResource Dim}" TextWrapping="Wrap" TextTrimming="None" Margin="0,14,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

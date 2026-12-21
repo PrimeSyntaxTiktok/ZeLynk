@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZeLynk" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/zl_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorAccent">@color/zl_accent</item>
+    </style>
+    <style name="Theme.ZeLynk.Splash" parent="Theme.ZeLynk">
+        <item name="android:windowBackground">@drawable/splash</item>
+    </style>
+</resources>

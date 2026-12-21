@@ -1,0 +1,74 @@
+<UserControl x:Class="ZeLynk.App.Pages.DevicesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:z="clr-namespace:ZeLynk.App">
+  <UserControl.Resources>
+    <Style x:Key="Perm" TargetType="CheckBox" BasedOn="{StaticResource Switch}">
+      <Setter Property="Margin" Value="0,5,24,5"/>
+      <Setter Property="Width" Value="230"/>
+    </Style>
+  </UserControl.Resources>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="32,4,32,28">
+    <StackPanel>
+      <DockPanel Margin="0,0,0,22">
+        <Button DockPanel.Dock="Right" VerticalAlignment="Center" Style="{StaticResource Primary}" Click="OnPair">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="&#xE710;" FontFamily="{StaticResource Icons}" FontSize="12" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBlock Text="{z:T dash.pair}" Foreground="White"/>
+          </StackPanel>
+        </Button>
+        <TextBlock Text="{z:T nav.devices}" Style="{StaticResource H1}"/>
+      </DockPanel>
+      <Border x:Name="Empty" Style="{StaticResource Card}" Padding="28">
+        <StackPanel HorizontalAlignment="Center">
+          <TextBlock Text="&#xE8EA;" Style="{StaticResource Icon}" FontSize="34" HorizontalAlignment="Center" Foreground="{DynamicResource Accent2}"/>
+          <TextBlock Text="{z:T dev.empty}" Style="{StaticResource H2}" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+        </StackPanel>
+      </Border>
+      <ItemsControl x:Name="List">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+              <StackPanel>
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <Border Width="44" Height="44" CornerRadius="12" Background="{DynamicResource AccentSoft}" Margin="0,0,16,0">
+                    <TextBlock Text="&#xE8EA;" Style="{StaticResource Icon}" FontSize="18" Foreground="{DynamicResource Accent2}" HorizontalAlignment="Center"/>
+                  </Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                      <TextBox Text="{Binding Name, UpdateSourceTrigger=LostFocus}" FontSize="15" FontWeight="SemiBold" MinWidth="220"
+                               Background="Transparent" BorderThickness="0" Padding="0" KeyDown="OnNameKey"/>
+                      <Border Style="{StaticResource Pill}" Margin="10,0,0,0" Background="{DynamicResource AccentSoft}" Visibility="{Binding OnlineVis}">
+                        <TextBlock Text="{z:T dev.online}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Accent2}"/>
+                      </Border>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Sub}" Style="{StaticResource Dim}" Margin="0,2,0,0"/>
+                  </StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="{z:T dash.disconnect}" Tag="{Binding Id}" Click="OnDisconnect" Visibility="{Binding OnlineVis}" MinHeight="32" Padding="12,4" Margin="0,0,8,0"/>
+                    <Button Content="{z:T dev.revoke}" Tag="{Binding Id}" Click="OnRevoke" Style="{StaticResource Danger}" MinHeight="32" Padding="12,4"/>
+                  </StackPanel>
+                </Grid>
+                <Border Height="1" Background="{DynamicResource Line}" Margin="0,16,0,12"/>
+                <TextBlock Text="{z:T dev.permissions}" Style="{StaticResource Label}" Margin="0,0,0,6"/>
+                <WrapPanel>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.view}" IsChecked="{Binding View}"/>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.audio}" IsChecked="{Binding Audio}"/>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.keyboard}" IsChecked="{Binding Keyboard}"/>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.mouse}" IsChecked="{Binding Mouse}"/>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.gamepad}" IsChecked="{Binding Gamepad}"/>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.launch}" IsChecked="{Binding Launch}"/>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.clipboard}" IsChecked="{Binding Clipboard}"/>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.files}" IsChecked="{Binding Files}"/>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.power}" IsChecked="{Binding Power}"/>
+                  <CheckBox Style="{StaticResource Perm}" Content="{z:T perm.microphone}" IsChecked="{Binding Microphone}" IsEnabled="False" ToolTip="{z:T perm.microphoneSoon}"/>
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

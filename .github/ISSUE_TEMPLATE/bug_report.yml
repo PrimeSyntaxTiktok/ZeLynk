@@ -1,0 +1,29 @@
+name: Bug
+description: Quelque chose ne fonctionne pas / Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Que se passe-t-il ? / What happens?
+      description: Étapes pour reproduire, ce que tu attendais. / Steps to reproduce, expected result.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versions ZeLynk (PC / téléphone)
+      placeholder: 0.1.0-beta.1 / 0.1.0-beta.1
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Matériel / Hardware
+      placeholder: Windows 11, RTX 4070, Pixel 8 (Android 15)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Journal / Log
+      description: "%LOCALAPPDATA%\\ZeLynk\\zelynk.log (relis-le avant : il contient des noms d'appareils et des adresses IP locales)."
+      render: text

@@ -1,0 +1,71 @@
+<Window x:Class="ZeLynk.App.PairingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:z="clr-namespace:ZeLynk.App"
+        Title="{z:T pair.title}" Width="760" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Style="{StaticResource AppWindow}"
+        Icon="pack://application:,,,/Assets/zelynk.ico" UseLayoutRounding="True">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="40" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+  <Grid>
+    <StackPanel>
+      <DockPanel Height="40">
+        <Button DockPanel.Dock="Right" Style="{StaticResource CloseBtn}" Content="&#xE8BB;" Click="OnClose" WindowChrome.IsHitTestVisibleInChrome="True"/>
+        <TextBlock Text="{z:T pair.title}" Margin="24,0,0,0" VerticalAlignment="Center" Style="{StaticResource Dim}"/>
+      </DockPanel>
+      <Grid Margin="28,6,28,28">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Border Background="White" CornerRadius="16" Padding="14" Width="272" Height="272">
+          <Grid>
+            <Image x:Name="Qr" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+            <Border x:Name="QrExpired" Background="#E6FFFFFF" Visibility="Collapsed">
+              <Button Style="{StaticResource Primary}" Content="{z:T pair.renew}" Click="OnRenew" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+          </Grid>
+        </Border>
+        <StackPanel Grid.Column="1" Margin="28,4,0,0">
+          <TextBlock Text="{z:T pair.scan}" Style="{StaticResource H1}" FontSize="22" TextWrapping="Wrap" TextTrimming="None"/>
+          <TextBlock Text="{z:T pair.orPin}" Style="{StaticResource Dim}" Margin="0,6,0,18" TextWrapping="Wrap" TextTrimming="None"/>
+          <TextBlock Text="{z:T pair.pin}" Style="{StaticResource Label}"/>
+          <TextBlock x:Name="Pin" FontFamily="Cascadia Mono, Consolas" FontSize="40" FontWeight="SemiBold" Foreground="{DynamicResource Text}" Margin="0,2,0,0"/>
+          <TextBlock x:Name="Expires" Style="{StaticResource Dim}"/>
+          <TextBlock Text="{z:T pair.pc}" Style="{StaticResource Label}" Margin="0,18,0,4"/>
+          <TextBlock x:Name="HostName" FontSize="14" FontWeight="SemiBold"/>
+          <TextBlock x:Name="Addresses" Style="{StaticResource Dim}" FontFamily="Cascadia Mono, Consolas" FontSize="11.5" TextWrapping="Wrap" TextTrimming="None" Margin="0,2,0,0"/>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+
+    <!-- Demande d'association à approuver -->
+    <Border x:Name="Request" Background="{DynamicResource Bg}" Visibility="Collapsed" Margin="0,40,0,0">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="460" Margin="0,10,0,30">
+        <Border Width="56" Height="56" CornerRadius="16" Background="{DynamicResource AccentSoft}" HorizontalAlignment="Center">
+          <TextBlock Text="&#xE8EA;" Style="{StaticResource Icon}" FontSize="24" Foreground="{DynamicResource Accent2}" HorizontalAlignment="Center"/>
+        </Border>
+        <TextBlock Text="{z:T pair.request}" Style="{StaticResource Dim}" HorizontalAlignment="Center" Margin="0,16,0,2"/>
+        <TextBlock x:Name="ReqName" Style="{StaticResource H1}" FontSize="22" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="ReqSub" Style="{StaticResource Dim}" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+        <Border Style="{StaticResource Inner}" Margin="0,20,0,0" Padding="18,14">
+          <StackPanel>
+            <TextBlock Text="{z:T pair.code}" Style="{StaticResource Label}" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="ReqCode" FontFamily="Cascadia Mono, Consolas" FontSize="34" FontWeight="SemiBold" HorizontalAlignment="Center" Foreground="{DynamicResource Accent2}"/>
+            <TextBlock Text="{z:T pair.codeHint}" Style="{StaticResource Dim}" HorizontalAlignment="Center" TextWrapping="Wrap" TextTrimming="None" TextAlignment="Center"/>
+          </StackPanel>
+        </Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,22,0,0">
+          <Button Content="{z:T pair.deny}" Style="{StaticResource Danger}" Click="OnDeny" Width="150"/>
+          <Button Content="{z:T pair.allow}" Style="{StaticResource Primary}" Click="OnAllow" Width="150" Margin="10,0,0,0"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Association réussie -->
+    <Border x:Name="Done" Background="{DynamicResource Bg}" Visibility="Collapsed" Margin="0,40,0,0">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" FontSize="40" Foreground="{DynamicResource Ok}" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="DoneText" Style="{StaticResource H1}" FontSize="20" Margin="0,14,0,0" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

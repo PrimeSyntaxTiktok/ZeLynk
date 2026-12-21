@@ -1,0 +1,36 @@
+# Clés et secrets : jamais dans le dépôt
+signing/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+local.properties
+secrets.*
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Android / Gradle
+.gradle/
+.kotlin/
+apps/android/build/
+apps/android/app/build/
+apps/android/captures/
+*.apk
+*.aab
+.idea/
+*.iml
+
+# Sorties
+dist/
+out/
+packaging/windows/ffmpeg/
+packaging/windows/vigem/
+*.log
+artifacts/

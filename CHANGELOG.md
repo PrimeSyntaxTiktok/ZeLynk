@@ -1,0 +1,21 @@
+# Journal des modifications
+
+Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [SemVer](https://semver.org/lang/fr/).
+Canaux : `X.Y.Z` = stable, `X.Y.Z-beta.N` = bêta, `X.Y.Z-nightly.N` = nightly.
+
+## [0.1.0-beta.1] — 2026-12-21
+
+Première version publique (bêta).
+
+### Ajouté
+- **Hôte Windows** : serveur intégré (TLS sur TCP 48100, découverte UDP 48101), tableau de bord avec statistiques réelles (processeur, carte graphique, mémoire, réseau, sessions), gestion des appareils et de leurs permissions, bibliothèque de jeux, page manettes, assistant réseau, paramètres, icône de notification, démarrage avec Windows, thèmes sombre et clair, français et anglais.
+- **Vidéo** : capture Desktop Duplication (écran entier ou fenêtre), encodage H.264 / HEVC / AV1 par NVENC, AMF, Quick Sync ou Media Foundation, débit adaptatif, redémarrage sur image clé à la demande.
+- **Son** : capture WASAPI du son du PC, Opus 48 kHz stéréo.
+- **Entrées** : souris (relative et absolue), clavier (codes de balayage, indépendant de la disposition), texte Unicode, manettes Xbox virtuelles via ViGEmBus (vibrations comprises), relâchement de toutes les touches à la déconnexion.
+- **Application Android** : association par QR code ou code PIN avec code de vérification, découverte des PC du réseau, Wake-on-LAN, modes Jeu / Bureau / Manette seule / Second écran / Économie de données, 9 profils de qualité, décodage MediaCodec, manette tactile et éditeur de disposition, test et réassignation des manettes, clavier et souris physiques, statistiques en surimpression, bibliothèque avec jaquettes, télécommande (média, volume, presse-papiers, fichiers, alimentation), mises à jour vérifiées.
+- **Sécurité** : certificat ECDSA P-256 du PC épinglé, clé par appareil dans Android Keystore, signature des authentifications, limitation des tentatives, révocation immédiate, permissions par appareil.
+- **Mises à jour** : canaux Stable et Bêta sur les deux applications, SHA256SUMS.txt signé (ECDSA P-256) et vérifié avant toute installation.
+- **Distribution** : installeur (par utilisateur, sans droits administrateur par défaut, pare-feu et pilote ViGEmBus en option, désinstallation avec choix de garder les réglages), version portable, APK et AAB signés, CI GitHub (compilation, tests, lint, recherche de secrets et de paquets vulnérables, test d'installation silencieuse).
+
+### Limites connues
+Voir [docs/fr/limitations.md](docs/fr/limitations.md) : pas de service Windows (la capture a besoin de la session ouverte), pas d'écran virtuel, micro du téléphone vers le PC non disponible, pas de tunnel intégré.
