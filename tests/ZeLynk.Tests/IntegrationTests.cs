@@ -71,14 +71,21 @@ sealed class TestClient : IAsyncDisposable
     public ValueTask DisposeAsync() { _ssl?.Dispose(); _tcp.Dispose(); return ValueTask.CompletedTask; }
 }
 
+/// <summary>Test exécuté seulement avec ZELYNK_INTEGRATION=1 (il faut un écran et FFmpeg) ; sinon il est signalé comme ignoré.</summary>
+public sealed class IntegrationFactAttribute : FactAttribute
+{
+    public IntegrationFactAttribute()
+    {
+        if (Environment.GetEnvironmentVariable("ZELYNK_INTEGRATION") != "1")
+            Skip = "Définir ZELYNK_INTEGRATION=1 (nécessite un écran et FFmpeg).";
+    }
+}
+
 public class IntegrationTests(ITestOutputHelper output)
 {
-    static bool Enabled => Environment.GetEnvironmentVariable("ZELYNK_INTEGRATION") == "1";
-
-    [Fact]
+    [IntegrationFact]
     public async Task PairAuthenticateStreamAndRevoke()
     {
-        if (!Enabled) { output.WriteLine("Ignoré : définir ZELYNK_INTEGRATION=1 (nécessite un écran et FFmpeg)."); return; }
         var settings = new Settings { Port = 48190, Discovery = false, AutoStartServer = false };
         using var host = new HostEngine(settings);
         await host.StartAsync();
