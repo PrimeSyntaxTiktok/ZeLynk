@@ -9,7 +9,7 @@ What doesn't work yet, or works differently than you might expect. Nothing is hi
 - **No virtual display**: Second screen mode streams an existing monitor. Creating a display without a physical screen needs a signed display driver, not provided.
 - **HDR** not supported: the picture is captured and encoded as 8-bit SDR; on a monitor in HDR mode colors may look washed out.
 - **AV1**: only if the GPU encodes it (NVIDIA RTX 40 and newer, AMD RX 7000, Intel Arc) **and** the phone decodes it in hardware.
-- **Software encoding**: the bundled FFmpeg is the LGPL build, without x264; without a supported GPU, encoding falls back to Media Foundation (H.264), which is slower. You can replace `ffmpeg\ffmpeg.exe` with a GPL build that includes x264: ZeLynk will use it.
+- **Software encoding**: the bundled FFmpeg is the LGPL build, without x264 or x265. Without a supported GPU, encoding falls back to Media Foundation (H.264) or SVT-AV1 (AV1, if the phone decodes it), both heavier on the CPU. You can replace `ffmpeg\ffmpeg.exe` with a GPL build that includes x264: ZeLynk will use it.
 - A game in **exclusive fullscreen** can block Desktop Duplication on some setups; borderless windowed always works.
 
 ## Audio and microphone

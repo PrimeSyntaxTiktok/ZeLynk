@@ -9,7 +9,7 @@ Ce qui ne fonctionne pas encore, ou différemment de ce qu'on pourrait attendre.
 - **Pas d'écran virtuel** : le mode Second écran diffuse un écran existant. Créer un écran sans écran physique nécessite un pilote d'affichage signé, non fourni.
 - **HDR** non pris en charge : l'image est capturée et encodée en SDR 8 bits ; sur un écran en mode HDR, les couleurs peuvent paraître délavées.
 - **AV1** : seulement si la carte graphique l'encode (NVIDIA RTX 40 et plus récentes, AMD RX 7000, Intel Arc) **et** si le téléphone le décode en matériel.
-- **Encodage logiciel** : la version de FFmpeg fournie est la version LGPL, sans x264 ; sans carte graphique compatible, l'encodage passe par Media Foundation (H.264), plus lent. Tu peux remplacer `ffmpeg\ffmpeg.exe` par une version GPL qui inclut x264 : ZeLynk l'utilisera.
+- **Encodage logiciel** : la version de FFmpeg fournie est la version LGPL, sans x264 ni x265. Sans carte graphique compatible, l'encodage passe par Media Foundation (H.264) ou par SVT-AV1 (AV1, si le téléphone le décode), tous deux plus lourds pour le processeur. Tu peux remplacer `ffmpeg\ffmpeg.exe` par une version GPL qui inclut x264 : ZeLynk l'utilisera.
 - Un jeu en **plein écran exclusif** peut bloquer Desktop Duplication sur certaines configurations ; le mode fenêtré sans bordure fonctionne toujours.
 
 ## Son et micro
