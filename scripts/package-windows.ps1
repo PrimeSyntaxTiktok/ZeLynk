@@ -1,4 +1,4 @@
-# Construit les paquets Windows de ZeLynk : installeur et version portable.
+﻿# Construit les paquets Windows de ZeLynk : installeur et version portable.
 #   pwsh scripts/package-windows.ps1 -Version 0.1.0 -Ffmpeg <dossier contenant ffmpeg.exe> [-Vigem <installeur ViGEmBus>]
 # Sorties dans artifacts/ : ZeLynk-Windows-x64-Setup.exe et ZeLynk-Windows-x64-Portable.zip.
 param(
@@ -32,10 +32,13 @@ Copy-Item (Join-Path $root "THIRD_PARTY_NOTICES.md") $pub
 
 # Installeur.
 if (-not $Iscc) {
-    $Iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe") |
-        Where-Object { Test-Path $_ } | Select-Object -First 1
+    $Iscc = @(Get-Command ISCC.exe -ErrorAction SilentlyContinue | ForEach-Object Source) +
+        @("${env:ProgramFiles(x86)}", "$env:ProgramFiles", "$env:LOCALAPPDATA\Programs" | ForEach-Object {
+            Get-ChildItem -Path $_ -Filter "Inno Setup *" -Directory -ErrorAction SilentlyContinue |
+                Sort-Object Name -Descending | ForEach-Object { Join-Path $_.FullName "ISCC.exe" } }) |
+        Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
 }
-if (-not $Iscc) { throw "Inno Setup 6 (ISCC.exe) introuvable" }
+if (-not $Iscc) { throw "Inno Setup (ISCC.exe) introuvable" }
 $isArgs = @("/Q", "/DAppVersion=$Version", "/DFileVersion=$($Version.Split('-')[0])", "/DSourceDir=$pub", "/DOutputDir=$art")
 if ($Vigem) { $isArgs += "/DVigemSetup=$((Resolve-Path $Vigem).Path)" }
 & $Iscc @isArgs (Join-Path $root "packaging/windows/ZeLynk.iss")

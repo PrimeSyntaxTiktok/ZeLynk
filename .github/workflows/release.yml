@@ -77,7 +77,10 @@ jobs:
       - name: Inno Setup
         shell: pwsh
         run: |
-          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          $found = Get-ChildItem "${env:ProgramFiles(x86)}", "$env:ProgramFiles" -Filter "Inno Setup *" -Directory -ErrorAction SilentlyContinue |
+            Where-Object { Test-Path (Join-Path $_.FullName "ISCC.exe") }
+          if (-not $found) { choco install innosetup -y --no-progress }
+          Get-ChildItem "${env:ProgramFiles(x86)}", "$env:ProgramFiles" -Filter "Inno Setup *" -Directory -ErrorAction SilentlyContinue | ForEach-Object FullName
 
       - name: Package
         shell: pwsh
