@@ -12,6 +12,13 @@ import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,9 +57,12 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -111,14 +121,19 @@ fun PairScreen(target: Target) {
     // QR code : le code est déjà connu, on lance directement.
     LaunchedEffect(Unit) { if (target.pin != null) start() }
 
+    val keyboardOpen = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 20.dp)) {
         TopBar(stringResource(R.string.pair_title), onBack = { if (busy) session.disconnect() ; Nav.back() })
-        Column(Modifier.fillMaxWidth().weight(1f).padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            IconTile(Icons.Outlined.Computer, size = 64)
-            Gap(14)
-            Text(target.name.ifEmpty { target.endpoints.firstOrNull() ?: "" }, color = Z.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
-            if (target.name.isNotEmpty()) Dim(target.endpoints.firstOrNull() ?: "", size = 13)
-            Gap(30)
+        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(top = if (keyboardOpen) 8.dp else 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally) {
+            // Clavier ouvert (surtout en paysage) : on ne garde que l'essentiel pour que les cases restent visibles.
+            if (!keyboardOpen) {
+                IconTile(Icons.Outlined.Computer, size = 64)
+                Gap(14)
+                Text(target.name.ifEmpty { target.endpoints.firstOrNull() ?: "" }, color = Z.text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+                if (target.name.isNotEmpty()) Dim(target.endpoints.firstOrNull() ?: "", size = 13)
+                Gap(30)
+            }
             when {
                 done -> {
                     Icon(Icons.Outlined.CheckCircle, null, Modifier.size(56.dp), tint = Z.ok)
@@ -140,30 +155,40 @@ fun PairScreen(target: Target) {
                 else -> {
                     Dim(stringResource(R.string.enter_pin), size = 14)
                     Gap(14)
-                    PinBoxes(pin) { pin = it; if (it.length == 6) start() }
+                    // Pas de validation automatique : on attend le bouton ou la touche OK du clavier.
+                    PinBoxes(pin, onChange = { pin = it; session.lastError = null }, onDone = { start() })
                     session.lastError?.let { Gap(16); Text(errorText(res, it.code), color = Z.err, fontSize = 14.sp) }
+                    Gap(24)
+                    Primary(stringResource(R.string.pair_action), { start() }, Modifier.fillMaxWidth(), enabled = pin.length == 6)
+                    Gap(16)
                 }
             }
         }
-        if (!busy && !done) Primary(stringResource(R.string.pair_action), { start() }, Modifier.fillMaxWidth().padding(bottom = 16.dp), enabled = pin.length == 6)
     }
 }
 
 @Composable
-private fun PinBoxes(value: String, onChange: (String) -> Unit) {
+private fun PinBoxes(value: String, onChange: (String) -> Unit, onDone: () -> Unit) {
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
-    BasicTextField(value, { onChange(it.filter(Char::isDigit).take(6)) }, Modifier.focusRequester(focus),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(Unit) { focus.requestFocus(); keyboard?.show() }
+    // Clavier numérique ordinaire (pas « mot de passe ») : certains téléphones ouvrent sinon un clavier sécurisé à part.
+    BasicTextField(value, { onChange(it.filter(Char::isDigit).take(6)) },
+        Modifier.focusRequester(focus).clickable(remember { MutableInteractionSource() }, null) { focus.requestFocus(); keyboard?.show() },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done, autoCorrectEnabled = false),
+        keyboardActions = KeyboardActions(onDone = { if (value.length == 6) onDone() }),
         decorationBox = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (i in 0 until 6) {
                     val c = value.getOrNull(i)
                     val active = i == value.length
-                    Box(Modifier.size(46.dp, 56.dp).clip(RoundedCornerShape(12.dp)).background(Z.surface)
-                        .border(if (active) 2.dp else 1.dp, if (active) Z.accent else Z.line, RoundedCornerShape(12.dp)),
+                    val border = when { active -> Z.accent2; c != null -> Z.dim; else -> Z.faint }
+                    Box(Modifier.size(46.dp, 58.dp).clip(RoundedCornerShape(12.dp)).background(Z.surface2)
+                        .border(if (active) 2.dp else 1.5.dp, border, RoundedCornerShape(12.dp)),
                         contentAlignment = Alignment.Center) {
-                        Text(c?.toString() ?: "", color = Z.text, fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
+                        if (c != null) Text(c.toString(), color = Z.text, fontSize = 26.sp, fontWeight = FontWeight.SemiBold)
+                        else if (active) Box(Modifier.size(2.dp, 26.dp).background(Z.accent2))
                     }
                     if (i == 2) Spacer(Modifier.width(6.dp))
                 }

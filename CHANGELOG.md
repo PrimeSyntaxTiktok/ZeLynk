@@ -3,6 +3,12 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [SemVer](https://semver.org/lang/fr/).
 Canaux : `X.Y.Z` = stable, `X.Y.Z-beta.N` = bêta, `X.Y.Z-nightly.N` = nightly.
 
+## [0.1.0-beta.3] — 2026-12-22
+
+### Corrigé
+- **Android** : saisie du code d'association — cases visibles et au-dessus du clavier (paysage compris), plus de validation automatique (bouton « Associer » ou touche ✓ après 6 chiffres), toucher pour rouvrir le clavier, erreur précédente effacée à la saisie, clavier numérique standard.
+- **Android** : « Ajouter par adresse » se valide avec la touche ✓ du clavier.
+
 ## [0.1.0-beta.2] — 2026-12-21
 
 Maintenance : dépendances à jour, aucun changement de fonctionnement.

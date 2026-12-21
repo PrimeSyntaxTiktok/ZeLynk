@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Computer
@@ -43,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -210,9 +212,11 @@ private fun ManualDialog(onDismiss: () -> Unit, onOk: (String, String) -> Unit) 
         title = { Text(stringResource(R.string.add_manual), color = Z.text) },
         text = {
             Column {
-                Field(addr, { addr = it.trim() }, stringResource(R.string.address_hint), type = KeyboardType.Uri)
+                // En paysage le bouton « Suivant » peut être sous le clavier : la touche du clavier fait la même chose.
+                Field(addr, { addr = it.trim() }, stringResource(R.string.address_hint), type = KeyboardType.Uri, imeAction = ImeAction.Next)
                 Gap(10)
-                Field(pin, { pin = it.filter(Char::isDigit).take(6) }, stringResource(R.string.pin_hint), type = KeyboardType.NumberPassword)
+                Field(pin, { pin = it.filter(Char::isDigit).take(6) }, stringResource(R.string.pin_hint), type = KeyboardType.Number,
+                    imeAction = ImeAction.Done, onImeAction = { if (valid) onOk(addr, pin) })
             }
         },
         confirmButton = { Ghost(stringResource(R.string.next), { if (valid) onOk(addr, pin) }, color = if (valid) Z.accent2 else Z.faint) },
@@ -220,9 +224,11 @@ private fun ManualDialog(onDismiss: () -> Unit, onOk: (String, String) -> Unit) 
 }
 
 @Composable
-fun Field(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, type: KeyboardType = KeyboardType.Text, singleLine: Boolean = true) =
+fun Field(value: String, onChange: (String) -> Unit, label: String, modifier: Modifier = Modifier, type: KeyboardType = KeyboardType.Text, singleLine: Boolean = true,
+          imeAction: ImeAction = ImeAction.Default, onImeAction: (() -> Unit)? = null) =
     OutlinedTextField(value, onChange, modifier.fillMaxWidth(), label = { Text(label) }, singleLine = singleLine,
-        keyboardOptions = KeyboardOptions(keyboardType = type),
+        keyboardOptions = KeyboardOptions(keyboardType = type, imeAction = imeAction),
+        keyboardActions = KeyboardActions(onAny = { onImeAction?.invoke() ?: defaultKeyboardAction(imeAction) }),
         colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Z.accent, unfocusedBorderColor = Z.line, focusedLabelColor = Z.accent2,
             unfocusedLabelColor = Z.dim, focusedTextColor = Z.text, unfocusedTextColor = Z.text, cursorColor = Z.accent2))
 
