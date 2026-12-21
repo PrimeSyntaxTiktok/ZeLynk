@@ -18,7 +18,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\core\ZeLynk.Core.csproj" />
-    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="..\..\..\assets\zelynk.ico" Link="Assets\zelynk.ico" />
