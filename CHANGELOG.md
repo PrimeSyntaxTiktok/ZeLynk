@@ -3,6 +3,15 @@
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions : [SemVer](https://semver.org/lang/fr/).
 Canaux : `X.Y.Z` = stable, `X.Y.Z-beta.N` = bêta, `X.Y.Z-nightly.N` = nightly.
 
+## [0.1.0-beta.2] — 2026-12-21
+
+Maintenance : dépendances à jour, aucun changement de fonctionnement.
+
+### Modifié
+- **Windows** : NAudio.Wasapi 2.4.0, Concentus 2.2.3, QRCoder 1.10.0, System.Drawing.Common 8.0.34, Microsoft.NET.Test.Sdk 18.13.0.
+- **Android** : Kotlin 2.5.0, Android Gradle Plugin 9.5.3, Gradle 9.9.4, androidx.core 1.20.0.
+- **CI** : actions/checkout 7, setup-dotnet 6, setup-java 6, gradle/actions 6, gitleaks-action 3.
+
 ## [0.1.0-beta.1] — 2026-12-21
 
 Première version publique (bêta).
